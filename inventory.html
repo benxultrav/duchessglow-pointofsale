@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowFlow - Inventory Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --desert-blue: #1c3d5a;
+            --off-white: #f5f5f5;
+            --cream: #fffdd0;
+            --desert-sand: #e0ac78;
+            --hot-pink: #ff69b4;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Ubuntu', sans-serif;
+            background-color: var(--desert-blue);
+            color: var(--off-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .header {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .navbar {
+            display: flex;
+            width: 100%;
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(224, 172, 120, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(224, 172, 120, 0.2);
+        }
+        .nav-btn {
+            background-color: transparent;
+            color: var(--desert-sand);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+            flex-grow: 1;
+            text-align: center;
+        }
+        .nav-btn:hover {
+            background-color: rgba(224, 172, 120, 0.2);
+            color: var(--cream);
+        }
+        .nav-btn.active {
+            background-color: var(--desert-sand);
+            color: var(--desert-blue);
+            box-shadow: 0 0 10px var(--desert-sand);
+        }
+        .logo {
+            width: 100px;
+            height: auto;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px var(--desert-sand));
+        }
+        .tile {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 0 20px rgba(224, 172, 120, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(224, 172, 120, 0.2);
+        }
+        h1, h2 {
+            margin-top: 0;
+            text-shadow: 0 0 5px var(--desert-sand);
+            color: var(--desert-sand);
+        }
+        .gross-profit-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        #grossProfitText {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--hot-pink);
+            margin-bottom: 10px;
+        }
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--hot-pink);
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--desert-sand);
+            background-color: rgba(224, 172, 120, 0.1);
+            color: var(--off-white);
+            font-family: 'Ubuntu', sans-serif;
+            box-sizing: border-box;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--hot-pink);
+            box-shadow: 0 0 5px var(--hot-pink);
+        }
+        #productDescription {
+            width: 100%;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background-color: var(--hot-pink);
+            color: var(--desert-blue);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            flex-grow: 1;
+        }
+        .btn:hover {
+            background-color: #ff3399;
+            transform: translateY(-2px);
+        }
+        .quantity-profit-row {
+            display: flex;
+            gap: 20px;
+            align-items: flex-end; /* Aligns items at the bottom */
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .profit-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #productProfitText {
+            color: var(--hot-pink);
+            font-weight: bold;
+        }
+        #profitResult {
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(224, 172, 120, 0.1);
+            color: var(--off-white);
+            font-family: 'Ubuntu', sans-serif;
+            border: 1px solid var(--desert-sand);
+            min-width: 100px;
+            text-align: center;
+        }
+        #confirmationMessage {
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--cream);
+            text-align: center;
+        }
+        .table-container {
+            overflow-x: auto;
+            width: 100%;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(224, 172, 120, 0.2);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        th {
+            color: var(--hot-pink);
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .action-btn {
+            background-color: var(--desert-sand);
+            color: var(--desert-blue);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+        .action-btn:hover {
+            background-color: #c79a69;
+        }
+        #exportCsvBtn {
+            margin-top: 20px;
+            background-color: var(--hot-pink);
+            color: var(--desert-blue);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%;
+            max-width: 250px;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 10px 0;
+            }
+            .nav-btn {
+                margin: 5px 10px;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .form-group {
+                min-width: auto;
+            }
+            .gross-profit-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .quantity-profit-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="logo.png" alt="GlowFlow Logo" class="logo">
+    </div>
+    <div class="navbar">
+        <a href="index.html" class="nav-btn">Dashboard</a>
+        <a href="sales.html" class="nav-btn">Sales</a>
+        <a href="inventory.html" class="nav-btn active">Inventory</a>
+    </div>
+    <div class="tile">
+        <div class="gross-profit-section">
+            <h2 id="grossProfitText">Total Gross Profit: $0.00</h2>
+        </div>
+        <h1>Inventory Management</h1>
+        <p id="timestamp"></p>
+        <form id="productForm">
+            <input type="hidden" id="productKey">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="productName">Product:</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Description:</label>
+                    <textarea id="productDescription" required></textarea>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="productBuyPrice">Buying Price ($):</label>
+                    <input type="number" id="productBuyPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Selling Price ($):</label>
+                    <input type="number" id="productPrice" step="0.01" required>
+                </div>
+            </div>
+            <div class="quantity-profit-row">
+                <div class="form-group">
+                    <label for="productStock">Quantity:</label>
+                    <input type="number" id="productStock" required>
+                </div>
+                <div class="profit-container form-group">
+                    <span id="productProfitText">Product Profit:</span>
+                    <span id="profitResult">$0.00</span>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button type="submit" class="btn" id="addProductBtn">Add Product</button>
+                <button type="button" class="btn" id="cancelEditBtn" style="display:none;">Cancel</button>
+            </div>
+            <p id="confirmationMessage"></p>
+        </form>
+    </div>
+    
+    <div class="tile">
+        <h2>Current Inventory</h2>
+        <div class="table-container">
+            <table id="inventoryTable">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Description</th>
+                        <th>Buying Price</th>
+                        <th>Selling Price</th>
+                        <th>Profit</th>
+                        <th>Total Quantity</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTableBody">
+                    </tbody>
+            </table>
+        </div>
+        <button id="exportCsvBtn" class="btn">Export to CSV</button>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            fetchProducts();
+        });
+
+        const inventoryTableBody = document.getElementById('inventoryTableBody');
+        const confirmationMessage = document.getElementById('confirmationMessage');
+        const grossProfitText = document.getElementById('grossProfitText');
+        const exportCsvBtn = document.getElementById('exportCsvBtn');
+        const productForm = document.getElementById('productForm');
+        const productName = document.getElementById('productName');
+        const productDescription = document.getElementById('productDescription');
+        const productPrice = document.getElementById('productPrice');
+        const productBuyPrice = document.getElementById('productBuyPrice');
+        const productStock = document.getElementById('productStock');
+        const addProductBtn = document.getElementById('addProductBtn');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const productKeyInput = document.getElementById('productKey');
+        const profitResult = document.getElementById('profitResult');
+
+        // Timestamp
+        document.getElementById('timestamp').textContent = `Last Updated: ${new Date().toLocaleString()}`;
+
+        // Live profit calculation
+        productPrice.addEventListener('input', updateProductProfit);
+        productBuyPrice.addEventListener('input', updateProductProfit);
+        
+        function updateProductProfit() {
+            const price = parseFloat(productPrice.value);
+            const buyPrice = parseFloat(productBuyPrice.value);
+            if (!isNaN(price) && !isNaN(buyPrice)) {
+                const profit = (price - buyPrice);
+                profitResult.textContent = `$${profit.toFixed(2)}`;
+            } else {
+                profitResult.textContent = `$0.00`;
+            }
+        }
+        
+        // Handle form submission (add/update product)
+        productForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+        
+            const productData = {
+                name: document.querySelector('#productName').value,
+                description: document.querySelector('#productDescription').value,
+                buyingPrice: parseFloat(document.querySelector('#productBuyPrice').value),
+                sellingPrice: parseFloat(document.querySelector('#productPrice').value),
+                quantity: parseInt(document.querySelector('#productStock').value)
+            };
+        
+            console.log('Product saved locally:', productData);
+            alert('Product saved (mocked).');
+        
+            // Note: The mock code does not update the table or reset the form. 
+            // You may want to add those functions back in if needed.
+        });
+
+        // Fetch products and render the table
+        async function fetchProducts() {
+            try {
+                const response = await fetch('/api/products');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch products from the server.');
+                }
+                const products = await response.json();
+                renderInventoryTable(products);
+                calculateGrossProfit(products);
+            } catch (error) {
+                console.error("Error fetching products:", error);
+            }
+        }
+
+        function renderInventoryTable(products) {
+            inventoryTableBody.innerHTML = '';
+            if (!products || products.length === 0) {
+                inventoryTableBody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No products in inventory.</td></tr>';
+                return;
+            }
+            products.forEach(product => {
+                const profitPerUnit = product.price - product.buy_price;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${product.name}</td>
+                    <td>${product.description}</td>
+                    <td>$${parseFloat(product.buy_price).toFixed(2)}</td>
+                    <td>$${parseFloat(product.price).toFixed(2)}</td>
+                    <td>$${profitPerUnit.toFixed(2)}</td>
+                    <td>${product.stock}</td>
+                    <td>
+                        <button class="action-btn edit-btn" data-id="${product.id}">Edit</button>
+                        <button class="action-btn delete-btn" data-id="${product.id}">Delete</button>
+                    </td>
+                `;
+                inventoryTableBody.appendChild(row);
+            });
+        }
+
+        function calculateGrossProfit(products) {
+            let totalGrossProfit = 0;
+            if (products) {
+                products.forEach(product => {
+                    const profitPerUnit = product.price - product.buy_price;
+                    totalGrossProfit += profitPerUnit * product.stock;
+                });
+            }
+            grossProfitText.textContent = `Total Gross Profit: $${totalGrossProfit.toFixed(2)}`;
+        }
+        
+        // Handle edit and delete button clicks
+        inventoryTableBody.addEventListener('click', async (e) => {
+            const productId = e.target.dataset.id;
+            if (e.target.classList.contains('edit-btn')) {
+                try {
+                    const response = await fetch(`/api/products/${productId}`);
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch product for edit.');
+                    }
+                    const data = await response.json();
+                    productName.value = data.name;
+                    productDescription.value = data.description;
+                    productPrice.value = data.price;
+                    productBuyPrice.value = data.buy_price;
+                    productStock.value = data.stock;
+                    productKeyInput.value = data.id;
+                    addProductBtn.textContent = 'Save Changes';
+                    cancelEditBtn.style.display = 'inline-block';
+                    updateProductProfit();
+                } catch (error) {
+                    console.error("Error fetching product for edit:", error);
+                }
+            } else if (e.target.classList.contains('delete-btn')) {
+                await deleteProduct(productId);
+            }
+        });
+
+        // Delete product
+        async function deleteProduct(productId) {
+            try {
+                const response = await fetch(`/api/products/${productId}`, {
+                    method: 'DELETE'
+                });
+                if (!response.ok) {
+                    throw new Error('Failed to delete product.');
+                }
+                fetchProducts(); // Refresh the list
+            } catch (error) {
+                console.error("Error deleting product:", error);
+                confirmationMessage.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        cancelEditBtn.addEventListener('click', () => {
+            productForm.reset();
+            productKeyInput.value = '';
+            addProductBtn.textContent = 'Add Product';
+            cancelEditBtn.style.display = 'none';
+            updateProductProfit();
+        });
+
+        // Export to CSV
+        exportCsvBtn.addEventListener('click', async () => {
+            try {
+                const response = await fetch('/api/products');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch products for CSV export.');
+                }
+                const products = await response.json();
+
+                let csv = "Product,Description,Buying Price,Selling Price,Profit,Total Quantity\n";
+                products.forEach(product => {
+                    const profitPerUnit = product.price - product.buy_price;
+                    csv += `"${product.name}","${product.description}",${product.buy_price},${product.price},${profitPerUnit.toFixed(2)},${product.stock}\n`;
+                });
+
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `inventory_report_${new Date().toISOString()}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            } catch (error) {
+                console.error("Error exporting CSV:", error);
+            }
+        });
+    </script>
+</body>
+</html>

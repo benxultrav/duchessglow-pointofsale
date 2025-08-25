@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowFlow - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --desert-blue: #1c3d5a;
+            --off-white: #f5f5f5;
+            --cream: #fffdd0;
+            --desert-sand: #e0ac78;
+            --hot-pink: #ff69b4;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Ubuntu', sans-serif;
+            background-color: var(--desert-blue);
+            color: var(--off-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .header {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .navbar {
+            display: flex;
+            width: 100%;
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(224, 172, 120, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(224, 172, 120, 0.2);
+        }
+        .nav-btn {
+            background-color: transparent;
+            color: var(--desert-sand);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+            flex-grow: 1;
+            text-align: center;
+        }
+        .nav-btn:hover {
+            background-color: rgba(224, 172, 120, 0.2);
+            color: var(--cream);
+        }
+        .nav-btn.active {
+            background-color: var(--desert-sand);
+            color: var(--desert-blue);
+            box-shadow: 0 0 10px var(--desert-sand);
+        }
+        .logo {
+            width: 100px;
+            height: auto;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px var(--desert-sand));
+        }
+        .tile-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+        .tile {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(224, 172, 120, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(224, 172, 120, 0.2);
+            flex: 1 1 350px;
+        }
+        h1, h2 {
+            margin-top: 0;
+            text-shadow: 0 0 5px var(--desert-sand);
+            color: var(--desert-sand);
+        }
+        .financial-stat {
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+        .financial-stat-label {
+            color: var(--hot-pink);
+            font-weight: bold;
+        }
+        .financial-stat-value {
+            color: var(--cream);
+        }
+        .low-stock-list, .recent-sales-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .low-stock-item, .sale-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(224, 172, 120, 0.2);
+        }
+        .low-stock-item:last-child, .sale-item:last-child {
+            border-bottom: none;
+        }
+        .product-name {
+            font-weight: bold;
+        }
+        .stock-count, .sale-details {
+            color: var(--hot-pink);
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 10px 0;
+            }
+            .nav-btn {
+                margin: 5px 10px;
+            }
+            .tile-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .tile {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="logo.png" alt="GlowFlow Logo" class="logo">
+    </div>
+    <div class="navbar">
+        <a href="index.html" class="nav-btn active">Dashboard</a>
+        <a href="sales.html" class="nav-btn">Sales</a>
+        <a href="inventory.html" class="nav-btn">Inventory</a>
+    </div>
+    <div class="tile-container">
+        <div class="tile">
+            <h2>Financial Summary</h2>
+            <div class="financial-stat">
+                <span class="financial-stat-label">Total Sales:</span>
+                <span class="financial-stat-value" id="totalSalesValue">$0.00</span>
+            </div>
+            <div class="financial-stat">
+                <span class="financial-stat-label">Total Profit:</span>
+                <span class="financial-stat-value" id="totalProfitValue">$0.00</span>
+            </div>
+            <div class="financial-stat">
+                <span class="financial-stat-label">Number of Products:</span>
+                <span class="financial-stat-value" id="productCount">0</span>
+            </div>
+        </div>
+        <div class="tile">
+            <h2>Low Stock Alert</h2>
+            <ul class="low-stock-list" id="lowStockList">
+                <p>Checking for low stock...</p>
+            </ul>
+        </div>
+        <div class="tile">
+            <h2>Recent Sales</h2>
+            <ul class="recent-sales-list" id="recentSalesList">
+                <p>Loading recent sales...</p>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchDashboardData();
+        });
+
+        function fetchDashboardData() {
+            const mockData = {
+                totalSales: 12000,
+                totalProfit: 3500,
+                products: [
+                    { name: "Glow Serum", stock: 50 },
+                    { name: "Radiance Cream", stock: 20 }
+                ],
+                lowStock: ["Radiance Cream"]
+            };
+
+            updateDashboard(mockData);
+        }
+
+        function updateFinancialSummary(productCount, totalSalesValue, totalProfitValue) {
+            document.getElementById('totalSalesValue').textContent = `$${totalSalesValue.toFixed(2)}`;
+            document.getElementById('totalProfitValue').textContent = `$${totalProfitValue.toFixed(2)}`;
+            document.getElementById('productCount').textContent = productCount;
+        }
+        
+        function updateLowStockList(products) {
+            const lowStockList = document.getElementById('lowStockList');
+            const lowStockProducts = products.filter(p => p.stock <= 10);
+            lowStockList.innerHTML = '';
+            
+            if (lowStockProducts.length === 0) {
+                lowStockList.innerHTML = '<p>All products are sufficiently stocked. Great job!</p>';
+                return;
+            }
+
+            lowStockProducts.forEach(product => {
+                const item = document.createElement('li');
+                item.className = 'low-stock-item';
+                item.innerHTML = `
+                    <span class="product-name">${product.item}</span>
+                    <span class="stock-count">${product.stock} remaining</span>
+                `;
+                lowStockList.appendChild(item);
+            });
+        }
+        
+        function updateRecentSales(recentSales) {
+            const recentSalesList = document.getElementById('recentSalesList');
+            recentSalesList.innerHTML = '';
+            
+            if (recentSales.length === 0) {
+                recentSalesList.innerHTML = '<p>No sales have been recorded yet.</p>';
+                return;
+            }
+
+            recentSales.forEach(sale => {
+                const item = document.createElement('li');
+                item.className = 'sale-item';
+                const productNames = sale.items.map(i => i.item).join(', ');
+                const saleDate = sale.timestamp && sale.timestamp._seconds 
+                    ? new Date(sale.timestamp._seconds * 1000).toLocaleDateString()
+                    : 'Unknown Date';
+
+                item.innerHTML = `
+                    <span class="product-name">${productNames}</span>
+                    <span class="sale-details">${saleDate} - Total: $${sale.total.toFixed(2)}</span>
+                `;
+                recentSalesList.appendChild(item);
+            });
+        }
+    </script>
+</body>
+</html>

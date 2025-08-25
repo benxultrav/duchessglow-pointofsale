@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowFlow - My Stock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --desert-blue: #1c3d5a;
+            --off-white: #f5f5f5;
+            --cream: #fffdd0;
+            --desert-sand: #e0ac78;
+            --hot-pink: #ff69b4;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Ubuntu', sans-serif;
+            background-color: var(--desert-blue);
+            color: var(--off-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .header {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .navbar {
+            display: flex;
+            width: 100%;
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(224, 172, 120, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(224, 172, 120, 0.2);
+        }
+        .nav-btn {
+            background-color: transparent;
+            color: var(--desert-sand);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+            flex-grow: 1;
+            text-align: center;
+        }
+        .nav-btn:hover {
+            background-color: rgba(224, 172, 120, 0.2);
+            color: var(--cream);
+        }
+        .nav-btn.active {
+            background-color: var(--desert-sand);
+            color: var(--desert-blue);
+            box-shadow: 0 0 10px var(--desert-sand);
+        }
+        .logo {
+            width: 100px;
+            height: auto;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px var(--desert-sand));
+        }
+        .tile {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 0 20px rgba(224, 172, 120, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(224, 172, 120, 0.2);
+        }
+        h1 {
+            margin-top: 0;
+            color: var(--desert-sand);
+            text-shadow: 0 0 5px var(--desert-sand);
+        }
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .filter-btn {
+            background-color: rgba(224, 172, 120, 0.2);
+            color: var(--desert-sand);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 0 5px;
+            transition: background-color 0.3s;
+        }
+        .filter-btn.active {
+            background-color: var(--desert-sand);
+            color: var(--desert-blue);
+        }
+        .filter-btn:hover {
+            background-color: rgba(224, 172, 120, 0.4);
+        }
+        #stockList {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .product-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            width: 200px;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+            transition: transform 0.3s ease-in-out;
+            border: 1px solid var(--hot-pink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-card h3 {
+            margin-top: 0;
+            color: var(--hot-pink);
+            font-size: 1.2rem;
+        }
+        .product-card p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        .product-card p:last-of-type {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .product-card.low-stock {
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 10px 0;
+            }
+            .nav-btn {
+                margin: 5px 10px;
+            }
+        }
+        @media (max-width: 600px) {
+            .filter-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .filter-btn {
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="logo.png" alt="GlowFlow Logo" class="logo">
+    </div>
+    <div class="navbar">
+        <a href="index.html" class="nav-btn">Dashboard</a>
+        <a href="sales.html" class="nav-btn">Sales</a>
+        <a href="inventory.html" class="nav-btn active">Inventory</a>
+    </div>
+    <div class="tile">
+        <h1>My Stock</h1>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Products</button>
+            <button class="filter-btn" data-filter="low">Low Stock</button>
+        </div>
+        <ul id="stockList">
+            </ul>
+    </div>
+    <script>
+        const stockList = document.getElementById('stockList');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchProducts();
+        });
+
+        async function fetchProducts() {
+            try {
+                const response = await fetch('/api/products');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch products from the server.');
+                }
+                const products = await response.json();
+                renderProducts(products);
+            } catch (error) {
+                console.error("Error fetching products:", error);
+            }
+        }
+
+        function renderProducts(products) {
+            stockList.innerHTML = ''; // Clear existing list
+            products.forEach(product => {
+                const card = document.createElement('li');
+                card.classList.add('product-card');
+                if (product.quantity <= 10) { // Assuming 10 is the low stock threshold
+                    card.classList.add('low-stock');
+                    card.dataset.lowStock = 'true';
+                } else {
+                    card.dataset.lowStock = 'false';
+                }
+                card.innerHTML = `
+                    <h3>${product.name}</h3>
+                    <p>SKU: ${product.sku}</p>
+                    <p>Category: ${product.category}</p>
+                    <p>Price: $${parseFloat(product.price).toFixed(2)}</p>
+                    <p>Quantity: ${product.quantity}</p>
+                `;
+                stockList.appendChild(card);
+            });
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const filter = event.target.dataset.filter;
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                event.target.classList.add('active');
+                
+                const allProducts = document.querySelectorAll('.product-card');
+                allProducts.forEach(product => {
+                    if (filter === 'all') {
+                        product.style.display = 'flex';
+                    } else if (filter === 'low' && product.dataset.lowStock === 'true') {
+                        product.style.display = 'flex';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Initial fetch when the page loads
+        fetchProducts();
+    </script>
+</body>
+</html>
